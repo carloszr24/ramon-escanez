@@ -8,6 +8,7 @@ import { ScrollHint } from '@/components/home/ScrollHint'
 import { HeroActions } from '@/components/home/HeroActions'
 import { ReviewsCarousel } from '@/components/home/ReviewsCarousel'
 import { REVIEWS } from '@/data/reviews'
+import { VideoShowcase } from '@/components/home/VideoShowcase'
 
 export const dynamic = 'force-dynamic'
 
@@ -70,6 +71,8 @@ export default async function HomePage() {
         <ScrollHint />
       </section>
 
+      <VideoShowcase />
+
       <section className="bg-brand-burgundy py-20 md:py-24 px-6 md:px-10">
         <div className="max-w-7xl mx-auto">
           <div className="mb-12 text-center">
@@ -112,12 +115,12 @@ export default async function HomePage() {
 
       {REVIEWS.length > 0 && <ReviewsCarousel />}
 
-      <section className="py-24 px-6 md:px-10 max-w-7xl mx-auto">
-        {featured.length > 0 ? (
+      {featured.length > 0 && (
+        <section className="py-24 px-6 md:px-10 max-w-7xl mx-auto">
           <div className="space-y-7">
             <div className="relative min-h-10">
               <h2 className="font-display text-[26px] md:text-[40px] leading-tight text-center font-extrabold">
-                Nuevas <span className="text-brand-burgundy">oportunidades</span>
+                Propiedades <span className="text-brand-burgundy">destacadas</span>
               </h2>
               <div className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2">
                 <Link href="/propiedades" className="btn-outline text-[10px] shrink-0">
@@ -132,12 +135,8 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-        ) : (
-          <div className="text-center py-20 text-stone-400 font-light">
-            <p>Próximamente añadiremos propiedades destacadas.</p>
-          </div>
-        )}
-      </section>
+        </section>
+      )}
 
       <section className="bg-gradient-to-r from-brand-burgundy-dark via-brand-burgundy to-brand-burgundy-light py-24 px-6 md:px-10 text-center">
         <div className="max-w-2xl mx-auto rounded-xl border border-white/20 bg-black/5 px-6 py-10 md:px-10 md:py-12 flex flex-col items-center text-center">
