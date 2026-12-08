@@ -43,7 +43,7 @@ export function VideoShowcase() {
         rel="noopener noreferrer"
         className="btn-gold mt-12"
       >
-        Escríbeme por WhatsApp
+        Más información
       </a>
     </section>
   )
